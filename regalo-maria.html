@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para María 💙</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      position: relative;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: url('foto-fondo.jpg') center / cover no-repeat, var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 640px;
+    }
+    .screen {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .screen.active {
+      display: block;
+    }
+    .panel {
+      background: rgba(18, 29, 49, 0.88);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.48);
+      text-align: center;
+    }
+    .love-banner {
+      margin: 0 0 8px;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: #e0f2fe;
+      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 45%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 8px 24px rgba(56, 189, 248, 0.35));
+    }
+    .love-banner .heart {
+      -webkit-text-fill-color: #38bdf8;
+      color: #38bdf8;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 2.7rem);
+    }
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      color: var(--accent);
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.5;
+      margin: 0 0 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #082f49;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .slide-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      background: #0b1120;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+    .slide-frame img {
+      display: block;
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+    }
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+    .dot.active {
+      width: 26px;
+      background: var(--accent);
+    }
+    .nav-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    button.option-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 20px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      text-align: left;
+    }
+    button.option-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .ticket {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      color: #1e293b;
+      border-radius: 20px;
+      padding: 28px;
+      border: 2px dashed var(--gold);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .ticket h3 { margin: 6px 0 10px; font-size: 1.6rem; }
+    .ticket p { margin: 6px 0; font-size: 1.08rem; }
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0 8px;
+    }
+    .time-unit {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px;
+      min-width: 82px;
+    }
+    .time-unit span {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .time-unit small {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+    .surprise-wrap {
+      background: #050a14;
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 16px;
+      border: 2px solid var(--accent);
+    }
+    .surprise-img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 68vh;
+      margin: 0 auto;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. Portada -->
+    <section id="screen-intro" class="screen active">
+      <div class="panel">
+        <h1>Para María 💙</h1>
+        <p class="subtitle">Nuestros momentos favoritos antes de la gran pregunta</p>
+        <button class="btn" onclick="goTo('screen-photos')">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- 2. Carrusel de fotos -->
+    <section id="screen-photos" class="screen">
+      <div class="panel">
+        <p class="love-banner">Te amo <span class="heart">💙</span></p>
+        <p class="subtitle" id="photo-counter" style="margin-bottom: 14px;">Foto 1 de 4</p>
+        <div class="slide-frame">
+          <img id="slide-img" src="foto-2.jpg" alt="Momento juntos" />
+        </div>
+        <div class="dots" id="dots"></div>
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="prevPhoto()">← Anterior</button>
+          <button class="btn btn-secondary" id="next-photo-btn" onclick="nextPhoto()">Siguiente foto →</button>
+          <button class="btn" id="continue-btn" style="display: none;" onclick="goTo('screen-menu')">Continuar →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Menú de opciones -->
+    <section id="screen-menu" class="screen">
+      <div class="panel">
+        <h2>¿Quieres...?</h2>
+        <div class="options">
+          <button class="option-btn" onclick="goTo('screen-movie')">🎬 1. ¿Ver una peli conmigo?</button>
+          <button class="option-btn" onclick="goTo('screen-marry')">💍 2. ¿Casarte conmigo?</button>
+          <button class="option-btn" onclick="goTo('screen-dinner')">🍽️ 3. ¿Cenar conmigo?</button>
+          <button class="option-btn" onclick="goTo('screen-surprise')">🎁 4. Sorpresa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4a. Opción 1 -->
+    <section id="screen-movie" class="screen">
+      <div class="panel">
+        <div class="ticket">
+          <small>TICKET REGALO</small>
+          <h3>Vale por una película</h3>
+          <p>Válido para sofá, manta y palomitas — <strong>incluso si es <em>Mamma Mia!</em></strong></p>
+          <small>Firmado: Pablo 💙</small>
+        </div>
+        <button class="btn btn-secondary" onclick="goTo('screen-menu')">Quiero otro regalo</button>
+      </div>
+    </section>
+
+    <!-- 4b. Opción 2 -->
+    <section id="screen-marry" class="screen">
+      <div class="panel">
+        <h2>Eso aún no… 👀</h2>
+        <p class="subtitle" style="margin-bottom: 12px;">
+          Cuenta atrás hasta el <strong>8 de noviembre de 2030 a las 20:00</strong>:
+        </p>
+        <div class="countdown" id="countdown"></div>
+        <div style="margin-top: 24px;">
+          <button class="btn btn-secondary" onclick="goTo('screen-menu')">Quiero otro regalo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4c. Opción 3 -->
+    <section id="screen-dinner" class="screen">
+      <div class="panel">
+        <div class="ticket">
+          <small>VALE REGALO</small>
+          <h3>Vale por una cena</h3>
+          <p>En el restaurante que prefieras — <strong>incluso en mi casa con el chef Colado</strong>.</p>
+          <small>Reserva abierta cuando tú digas 💙</small>
+        </div>
+        <button class="btn btn-secondary" onclick="goTo('screen-menu')">Quiero otro regalo</button>
+      </div>
+    </section>
+
+    <!-- 4d. Opción 4 -->
+    <section id="screen-surprise" class="screen">
+      <div class="panel">
+        <h2>¡Venir a ver a Dellafuente conmigo!</h2>
+        <p class="subtitle" style="margin-bottom: 12px;">
+          El regalo de verdad estaba aquí escondido. Movistar Arena, Madrid · 18 de septiembre de 2027 a las 16:00.
+        </p>
+        <div class="surprise-wrap">
+          <img class="surprise-img" src="entradas-dellafuente.jpg" alt="Cartel de Dellafuente - Música Folklórica Atemporal" />
+        </div>
+        <div style="margin-top: 24px;">
+          <button class="btn btn-secondary" onclick="goTo('screen-menu')">Quiero otro regalo</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const photos = [
+      { src: 'foto-2.jpg', alt: 'Foto juntos 1' },
+      { src: 'foto-beso.jpg', alt: 'Foto juntos 2' },
+      { src: 'foto-retiro.jpg', alt: 'Foto juntos 3' },
+      { src: 'foto-sofa.jpg', alt: 'Foto juntos 4' }
+    ];
+    let currentPhoto = 0;
+
+    function goTo(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderPhoto() {
+      const img = document.getElementById('slide-img');
+      img.src = photos[currentPhoto].src;
+      img.alt = photos[currentPhoto].alt;
+      document.getElementById('photo-counter').textContent = `Foto ${currentPhoto + 1} de ${photos.length}`;
+
+      const dotsEl = document.getElementById('dots');
+      dotsEl.innerHTML = photos.map((_, i) =>
+        `<span class="dot ${i === currentPhoto ? 'active' : ''}"></span>`
+      ).join('');
+
+      const isLast = currentPhoto === photos.length - 1;
+      document.getElementById('next-photo-btn').style.display = isLast ? 'none' : 'inline-flex';
+      document.getElementById('continue-btn').style.display = isLast ? 'inline-flex' : 'none';
+    }
+
+    function nextPhoto() {
+      if (currentPhoto < photos.length - 1) {
+        currentPhoto++;
+        renderPhoto();
+      }
+    }
+
+    function prevPhoto() {
+      if (currentPhoto > 0) {
+        currentPhoto--;
+        renderPhoto();
+      }
+    }
+
+    renderPhoto();
+
+    const targetDate = new Date('2030-11-08T20:00:00').getTime();
+    const countdownEl = document.getElementById('countdown');
+
+    function updateCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      countdownEl.innerHTML = `
+        <div class="time-unit"><span>${days}</span><small>Días</small></div>
+        <div class="time-unit"><span>${hours}</span><small>Horas</small></div>
+        <div class="time-unit"><span>${minutes}</span><small>Min</small></div>
+        <div class="time-unit"><span>${seconds}</span><small>Seg</small></div>
+      `;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
