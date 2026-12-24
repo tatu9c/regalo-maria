@@ -25,7 +25,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 24px 16px 84px;
     }
     body::before {
       content: "";
@@ -113,6 +113,23 @@
       background: rgba(15, 23, 42, 0.8);
       color: var(--text);
       border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .music-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.88);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
     .slide-frame {
       position: relative;
@@ -234,13 +251,16 @@
   </style>
 </head>
 <body>
+  <audio id="bg-music" src="cancion.mp3" loop preload="metadata" playsinline></audio>
+  <button class="music-fab" id="music-toggle" type="button" onclick="toggleMusic()">🎵 Música: OFF</button>
+
   <div class="container">
     <!-- 1. Portada -->
     <section id="screen-intro" class="screen active">
       <div class="panel">
         <h1>Para María 💙</h1>
         <p class="subtitle">Nuestros momentos favoritos antes de la gran pregunta</p>
-        <button class="btn" onclick="goTo('screen-photos')">Siguiente →</button>
+        <button class="btn" onclick="startExperience()">Siguiente →</button>
       </div>
     </section>
 
@@ -332,6 +352,36 @@
   </div>
 
   <script>
+    const bgMusic = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle');
+
+    function syncMusicButton() {
+      if (!bgMusic || !musicBtn) return;
+      musicBtn.textContent = bgMusic.paused ? '🎵 Música: OFF' : '🔊 Música: ON';
+    }
+
+    function toggleMusic() {
+      if (!bgMusic) return;
+      if (bgMusic.paused) {
+        bgMusic.play().then(syncMusicButton).catch(() => {});
+      } else {
+        bgMusic.pause();
+        syncMusicButton();
+      }
+    }
+
+    if (bgMusic) {
+      bgMusic.addEventListener('play', syncMusicButton);
+      bgMusic.addEventListener('pause', syncMusicButton);
+    }
+
+    function startExperience() {
+      if (bgMusic && bgMusic.paused) {
+        bgMusic.play().then(syncMusicButton).catch(() => {});
+      }
+      goTo('screen-photos');
+    }
+
     const photos = [
       { src: 'foto-2.jpg', alt: 'Foto juntos 1' },
       { src: 'foto-beso.jpg', alt: 'Foto juntos 2' },
